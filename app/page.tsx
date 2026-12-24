@@ -1,495 +1,126 @@
-// 山川自然生活有限公司網站
-'use client';
+import Image from 'next/image'
+import './home.css'
 
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+const links = [['about','關於我們'],['founder','創辦人'],['services','專業服務'],['stream-ecology','溪流生態'],['animal-monitoring','動物監測'],['field','工作紀錄'],['contact','聯絡我們']]
+const press = [
+{
+href: 'https://becomingaces.com/ace/yamakawanatural',
+image: '/images/founder-blue.jpg',
+label: '人物介紹',
+title: '陳映均｜山川自然生活有限公司',
+},
+{
+href: 'https://becomingaces.com/article/483',
+image: '/images/founder-interview.webp',
+label: '人物專訪',
+title: '在工程與自然之間，為野生動植物留一條回家的路',
+},
+]
+const services = [
+{ title: '生態檢核服務', desc: '工程各階段的生態檢核與保育對策' },
+{ title: '生態調查與監測', desc: '專業的生態系統調查與持續監測' },
+{ title: '環境影響評估', desc: '開發計畫的環境影響評估與分析' },
+{ title: '自然環境教育', desc: '推廣生態知識與環境保育觀念' }
+]
+const phases = [
+{
+title: '工程提報階段',
+desc: '針對工程計畫範圍進行生態資料蒐集與生態調查，確認工程範圍圖、生態環境現況、保育對象與課題'
+},
+{
+title: '設計階段',
+desc: '根據生態調查結果，提出生態保育對策，並整合工程設計與生態保育對策，確保工程設計符合生態保育原則'
+},
+{
+title: '施工階段',
+desc: '落實生態保育對策，監測施工過程對生態環境的影響，適時調整保育措施，確保生態保育成效'
+},
+{
+title: '維護管理階段',
+desc: '定期監測評估生態環境恢復情況，進行生態環境維護管理，確保工程完工後的生態永續'
+}
+]
+const fish = [
+{ src: '/images/P8263277.JPG', name: '黑鰭枝牙鰕虎' },
+{ src: '/images/P8263444.JPG', name: '環帶黃瓜鰕虎' },
+{ src: '/images/P9034744.JPG', name: '黑紫枝牙鰕虎' },
+{ src: '/images/P9034895.JPG', name: '日本飄鰭蝦虎' },
+]
+const photos = [
+{ src: '/images/field-survey.jpg', alt: '兩位調查人員在溪床邊查看採樣容器' },
+{ src: '/images/field-camera.jpg', alt: '調查人員檢查樹幹上的自動相機' },
+{ src: '/images/field-stream.jpg', alt: '調查人員站在溪流中拍攝河道' },
+{ src: '/images/field-forest.jpg', alt: '調查人員在林地坡面觀察地表' },
+{ src: '/images/field-measure.jpg', alt: '調查人員在溪流落差處以量尺測量' },
+{ src: '/images/field-bank.jpg', alt: '調查人員坐在溪畔岩石上進行紀錄' },
+{ src: '/images/work-7.JPG', alt: '山川自然現場工作紀錄 7' },
+{ src: '/images/work-8.JPG', alt: '山川自然現場工作紀錄 8' },
+]
+const reaches = [
+ ['DJI_0735.jpg.JPG','上游 · 山林溪谷','山區溪流水量豐沛，完整的兩岸林相為野生動物提供棲息環境。'],
+ ['IMG_1374.jpg.JPG','中游 · 卵石河床','溪水在中游逐漸趨緩，河床上的卵石為水生生物提供多樣的棲地。'],
+ ['DJI_0516.jpg.JPG','下游 · 平原聚落','溪流從山區進入平原，與農田和聚落交織成河谷地景。']
+]
+const animals = [
+["臺灣水鹿","台灣最大的原生鹿種，棲息於中高海拔山區","/videos/animal1.mp4"],
+["臺灣野山羊","台灣特有亞種，主要分布於中低海拔山區","/videos/animal2_new.mp4","/videos/animal2.MP4"],
+["黃喉貂","台灣特有亞種，分布於全島各海拔山區","/videos/animal3_new.mp4","/videos/animal3.MP4"],
+["食蟹獴","台灣特有亞種，棲息於中低海拔森林","/videos/animal4.mp4"],
+["藍腹鷴","台灣特有種，分布於中高海拔山區","/videos/animal5.MP4"],
+["臺灣野豬","台灣特有亞種，分布於全島各海拔山區","/videos/animal6.mp4"]
+]
+function Head({en,title}:{en:string,title:string}) {
+ return <div className="heading"><small>{en}</small><h2>{title}</h2></div>
+}
+function Photo({src,alt,cols=3}:{src:string,alt:string,cols?:number}){
+ return <div className="shot"><Image fill src={src} alt={alt} sizes={`(max-width: 700px) ${cols===4?46:92}vw, (max-width: 1024px) 48vw, ${Math.ceil(1200/cols)}px`}/></div>
+}
+export default function V2(){
+ return <main className="yama" id="top">
+ <header><div className="bound bar">
+ <a className="brand" href="#top"><Image src="/images/logo-transparent.png.png" alt="" width={52} height={40}/>山川自然</a>
+ <nav>{links.map(([id,name])=><a key={id} href={'#'+id}>{name}</a>)}</nav>
+ <details><summary>選單 ☰</summary><div>{links.map(([id,name])=><a key={id} href={'#'+id}>{name}</a>)}</div></details>
+ </div></header>
+ <div className="vista">
+ <Image src="/images/DJI_0516.jpg.JPG" alt="山間溪流蜿蜒穿過農田與聚落" fill priority sizes="100vw"/>
+ <div className="bound"><small>YAMAKAWA NATURAL LIFE</small>
+ <h1>山川自然</h1><p>生態調查與環境監測</p>
+ <a href="#services">探索專業服務　↓</a></div>
+ <span>山川自然生活有限公司</span>
+ </div>
+ <section id="about"><div className="bound split"><Head en="About us" title="關於山川自然"/><div>
+ <p>本公司秉持對大自然的熱愛而設立，因夥伴們皆偏好棲息在鄉村野外的自然生活，又像山林中悠游的川流各有其性，卻能匯流聚合，奔向大海，故取名為山川自然生活有限公司。希望夥伴們能夠適性發展，共同合作為我們所棲息的環境盡一份心力。</p>
+ <ul>
+<li>維護自然生態系統的完整性</li>
+<li>推動永續發展的環境政策</li>
+<li>平衡發展與保育的需求</li>
+<li>提供專業的環境顧問服務</li>
+ </ul></div></div></section>
+ <section id="founder"><div className="bound"><Head en="Founder" title="創辦人介紹"/>
+ <div className="tiles pair">{press.map(x=><a href={x.href} key={x.href} target="_blank" rel="noopener noreferrer">
+ <Photo src={x.image} alt="" cols={2}/><small>未來大人物 · {x.label} ↗</small><h3>{x.title}</h3></a>)}</div></div></section>
+ <section id="services"><div className="bound"><Head en="Our services" title="專業服務"/>
+ <div className="tiles four">{services.map((x,i)=><article key={x.title}>
+ <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={['M7 3h18v26H7z M11 10h10M11 18l4 4 7-8','M13 23a10 10 0 1 0 0-20 10 10 0 1 0 0 20M20 20l9 9M8 14l3-3 3 4 4-6','M2 23L12 6l6 10 4-6 8 13zM3 27h26','M5 26Q0 6 28 4Q28 30 5 26M3 29L22 10M12 20v-8M12 20h9'][i]}/></svg>
+ <h3>{x.title}</h3><p>{x.desc}</p></article>)}</div>
+ <h3 className="sub">生態檢核流程</h3><div className="tiles four steps">{phases.map((x,i)=><article key={x.title}><b>0{i+1}</b><h3>{x.title}</h3><p>{x.desc}</p></article>)}</div>
+ </div></section>
+ <section id="stream-ecology"><div className="bound"><Head en="River habitats" title="天然溪流生態棲地"/>
+ <div className="tiles">{reaches.map(([f,title,desc])=><article key={f}><Photo src={'/images/'+f} alt={title}/><h3>{title}</h3><p>{desc}</p></article>)}</div>
+ <h3 className="sub">溪流魚類生態</h3><div className="tiles four gallery">{fish.map(x=><figure key={x.src}><Photo src={x.src} alt={x.name} cols={4}/><figcaption>{x.name}</figcaption></figure>)}</div>
+ </div></section>
+ <section id="animal-monitoring"><div className="bound"><Head en="Wildlife monitoring" title="動物監測"/>
+ <div className="tiles films">{animals.map(([name,desc,...files])=><article key={name}><video controls playsInline preload="metadata" aria-label={name}>{files.map(f=><source key={f} src={f} type="video/mp4"/>)}</video><h3>{name}</h3><p>{desc}</p></article>)}</div>
+ </div></section>
+ <section id="field"><div className="bound"><Head en="Fieldwork" title="山川自然介紹影片"/>
+ <iframe id="intro" loading="lazy" src="https://www.youtube.com/embed/aPu5xehJEp4" title="山川自然生活介紹影片" allowFullScreen/>
+ <h3 className="sub">工作剪影</h3><div className="tiles four gallery jobs">{photos.map(x=><Photo key={x.src} src={x.src} alt={x.alt} cols={4}/>)}</div></div></section>
+ <footer id="contact"><div className="bound"><Head en="Contact" title="聯絡我們"/>
+ <div className="tiles"><div><h3>山川自然生活有限公司</h3>Yamakawa Natural Life Ltd.<br/>833 高雄市鳥松區文海街12號7樓之4</div>
+ <div><a href="tel:+88673230917">07-323-0917</a><br/><a href="mailto:chla189.tw1@gmail.com">chla189.tw1@gmail.com</a><br/><a href="https://www.facebook.com/profile.php?id=61555458103174" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div>
+ <div>週一至週五　09:00 – 18:00<br/>週六、週日　依約定時間<br/>實地考察請提前預約</div></div>
+ <div className="end">© 山川自然生活有限公司<a href="#top">回到頂端 ↑</a></div></div></footer>
+ </main>
+}
 
-export default function Home() {
-  const [show, setShow] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    const controlNavbar = () => {
-      if (typeof window !== 'undefined') {
-        // 如果滑鼠懸停在導覽欄上，不要隱藏
-        if (isHovered) {
-          setShow(true);
-          return;
-        }
-        
-        // 向上滾動或在頂部時顯示
-        if (window.scrollY < lastScrollY || window.scrollY < 10) {
-          setShow(true);
-        } else {
-          // 向下滾動時隱藏
-          setShow(false);
-        }
-        setLastScrollY(window.scrollY);
-      }
-    };
-
-    if (typeof window !== 'undefined') {
-      window.addEventListener('scroll', controlNavbar);
-      return () => {
-        window.removeEventListener('scroll', controlNavbar);
-      };
-    }
-  }, [lastScrollY, isHovered]);
-
-  return (
-    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 flex flex-col">
-      {/* 頂部導航欄 */}
-      <nav 
-        className={`fixed w-full bg-white/80 backdrop-blur-sm shadow-sm z-50 transition-transform duration-300 ${
-          show ? 'translate-y-0' : '-translate-y-full'
-        }`}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <div className="w-8 h-8 relative">
-              <Image
-                src="/images/logo-transparent.png.png"
-                alt="山川自然"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <span className="text-lg font-semibold text-gray-800">山川自然</span>
-          </div>
-          <div className="hidden md:flex space-x-8">
-            <a href="#about" className="text-gray-600 hover:text-gray-900 transition-colors">關於我們</a>
-            <a href="#services" className="text-gray-600 hover:text-gray-900 transition-colors">服務項目</a>
-            <a href="#stream-ecology" className="text-gray-600 hover:text-gray-900 transition-colors">溪流生態</a>
-            <a href="#animal-monitoring" className="text-gray-600 hover:text-gray-900 transition-colors">動物監測</a>
-            <a href="#contact" className="text-gray-600 hover:text-gray-900 transition-colors">聯絡我們</a>
-          </div>
-        </div>
-      </nav>
-
-      {/* 英雄區塊 */}
-      <section className="relative h-screen flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
-          <div className="relative w-full h-full">
-            <Image
-              src="/images/DJI_0735.jpg.JPG"
-              alt="山川自然背景"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-          <div className="absolute inset-0 bg-black/40"></div>
-        </div>
-        <div className="relative z-10 text-center text-white">
-          <div className="w-48 h-48 mx-auto mb-8 relative">
-            <Image
-              src="/images/logo_name.jpg"
-              alt="山川自然"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">山川自然生活有限公司</h1>
-          <p className="text-xl md:text-2xl mb-8">專業的生態調查與環境監測服務</p>
-          <a
-            href="#contact"
-            className="inline-block bg-white text-gray-900 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors"
-          >
-            立即聯繫
-          </a>
-        </div>
-      </section>
-
-      {/* 關於我們 */}
-      <section id="about" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-16">關於我們</h2>
-            <div className="bg-white rounded-lg shadow-sm p-8 space-y-6">
-              <div className="prose max-w-none">
-                <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                  本公司秉持對大自然的熱愛而設立，因夥伴們皆偏好棲息在鄉村野外的自然生活，又像山林中悠游的川流各有其性，卻能匯流聚合，奔向大海，故取名為山川自然生活有限公司。希望夥伴們能夠適性發展，共同合作為我們所棲息的環境盡一份心力。
-                </p>
-                <div className="grid md:grid-cols-2 gap-8 mt-8">
-                  <div className="space-y-4">
-                    <h3 className="text-xl font-semibold text-gray-800">我們的理念</h3>
-                    <ul className="list-disc list-inside text-gray-600 space-y-2">
-                      <li>尊重自然生態系統的完整性</li>
-                      <li>推動永續發展的環境政策</li>
-                      <li>平衡發展與保育的需求</li>
-                      <li>提供專業的環境顧問服務</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-4">
-                    <h3 className="text-xl font-semibold text-gray-800">專業服務</h3>
-                    <ul className="list-disc list-inside text-gray-600 space-y-2">
-                      <li>生態調查與監測</li>
-                      <li>環境影響評估</li>
-                      <li>生態檢核服務</li>
-                      <li>溪流生態評估</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 服務項目區塊 */}
-      <section id="services" className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-16">我們的服務</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { title: '生態調查', desc: '專業的生態系統調查與分析' },
-              { title: '天然溪流', desc: '溪流生態系統調查與評估' },
-              { title: '環境監測', desc: '持續性的環境品質監測' },
-              { title: '生態旅遊', desc: '深度體驗自然生態之美' }
-            ].map((service, index) => (
-              <div key={index} className="p-6 border border-gray-200 rounded-lg hover:shadow-lg transition-shadow">
-                <h3 className="text-xl font-semibold mb-4">{service.title}</h3>
-                <p className="text-gray-600">{service.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 生態檢核服務區塊 */}
-      <section id="ecological-check" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-16">生態檢核服務</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[
-              {
-                title: '工程提報階段',
-                desc: '針對工程計畫範圍進行生態資料蒐集與生態調查，確認工程範圍圖、生態環境現況、保育對象與課題'
-              },
-              {
-                title: '設計階段',
-                desc: '根據生態調查結果，提出生態保育對策，並整合工程設計與生態保育對策，確保工程設計符合生態保育原則'
-              },
-              {
-                title: '施工階段',
-                desc: '落實生態保育對策，監測施工過程對生態環境的影響，適時調整保育措施，確保生態保育成效'
-              },
-              {
-                title: '維護管理階段',
-                desc: '定期監測評估生態環境恢復情況，進行生態環境維護管理，確保工程完工後的生態永續'
-              }
-            ].map((phase, index) => (
-              <div key={index} className="p-8 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
-                <h3 className="text-xl font-semibold mb-4 text-gray-800">{phase.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{phase.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 天然溪流生態棲地展示 */}
-      <section id="stream-ecology" className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-6">天然溪流生態棲地</h2>
-          <p className="text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-            我們致力於保護與研究台灣珍貴的天然溪流生態系統，從上游到下游的棲地特性與環境議題
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="group">
-              <div className="relative h-80 overflow-hidden rounded-lg mb-4">
-                <Image
-                  src="/images/DJI_0735.jpg.JPG"
-                  alt="上游溪流生態"
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">上游溪流生態</h3>
-                <p className="text-gray-600">山區溪流水量豐沛，兩岸林相完整，為野生動物提供重要棲息環境</p>
-              </div>
-            </div>
-            <div className="group">
-              <div className="relative h-80 overflow-hidden rounded-lg mb-4">
-                <Image
-                  src="/images/IMG_1374.jpg.JPG"
-                  alt="中游溪流環境"
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">中游溪流環境</h3>
-                <p className="text-gray-600">中游段形成緩流環境，河床卵石分布，為水生生物提供多樣化的棲地</p>
-              </div>
-            </div>
-            <div className="group">
-              <div className="relative h-80 overflow-hidden rounded-lg mb-4">
-                <Image
-                  src="/images/DJI_0516.jpg.JPG"
-                  alt="溪流與人文地景"
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">溪流與人文地景</h3>
-                <p className="text-gray-600">溪流從山區進入平原後，與農田、聚落形成鑲嵌式的土地利用模式</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 動物監測 */}
-      <section id="animal-monitoring" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-6">動物監測</h2>
-          <p className="text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-            透過專業的監測設備，記錄並研究台灣豐富的野生動物生態
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="group">
-              <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
-                <video
-                  className="w-full h-full object-cover"
-                  controls
-                  playsInline
-                  preload="auto"
-                  crossOrigin="anonymous"
-                >
-                  <source src="/videos/animal1.mp4" type="video/mp4" />
-                  <p>您的瀏覽器不支援影片播放。請使用現代瀏覽器如 Chrome、Firefox、Safari 或 Edge。</p>
-                </video>
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">臺灣水鹿</h3>
-                <p className="text-gray-600">台灣最大的原生鹿種，棲息於中高海拔山區</p>
-              </div>
-            </div>
-            <div className="group">
-              <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
-                <video
-                  className="w-full h-full object-cover"
-                  controls
-                  playsInline
-                  preload="auto"
-                  crossOrigin="anonymous"
-                >
-                  <source src="/videos/animal2_new.mp4" type="video/mp4" />
-                  <source src="/videos/animal2.MP4" type="video/mp4" />
-                  <p>您的瀏覽器不支援影片播放。請使用現代瀏覽器如 Chrome、Firefox、Safari 或 Edge。</p>
-                </video>
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">臺灣野山羊</h3>
-                <p className="text-gray-600">台灣特有亞種，主要分布於中低海拔山區</p>
-              </div>
-            </div>
-            <div className="group">
-              <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
-                <video
-                  className="w-full h-full object-cover"
-                  controls
-                  playsInline
-                  preload="auto"
-                  crossOrigin="anonymous"
-                >
-                  <source src="/videos/animal3_new.mp4" type="video/mp4" />
-                  <source src="/videos/animal3.MP4" type="video/mp4" />
-                  <p>您的瀏覽器不支援影片播放。請使用現代瀏覽器如 Chrome、Firefox、Safari 或 Edge。</p>
-                </video>
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">黃喉貂</h3>
-                <p className="text-gray-600">台灣特有亞種，分布於全島各海拔山區</p>
-              </div>
-            </div>
-            <div className="group">
-              <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
-                <video
-                  className="w-full h-full object-cover"
-                  controls
-                  playsInline
-                  preload="auto"
-                  crossOrigin="anonymous"
-                >
-                  <source src="/videos/animal4.mp4" type="video/mp4" />
-                  <p>您的瀏覽器不支援影片播放。請使用現代瀏覽器如 Chrome、Firefox、Safari 或 Edge。</p>
-                </video>
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">食蟹獴</h3>
-                <p className="text-gray-600">台灣特有亞種，棲息於中低海拔森林</p>
-              </div>
-            </div>
-            <div className="group">
-              <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
-                <video
-                  className="w-full h-full object-cover"
-                  controls
-                  playsInline
-                  preload="auto"
-                  crossOrigin="anonymous"
-                >
-                  <source src="/videos/animal5.MP4" type="video/mp4" />
-                  <p>您的瀏覽器不支援影片播放。請使用現代瀏覽器如 Chrome、Firefox、Safari 或 Edge。</p>
-                </video>
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">藍腹鷴</h3>
-                <p className="text-gray-600">台灣特有種，分布於中高海拔山區</p>
-              </div>
-            </div>
-            <div className="group">
-              <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
-                <video
-                  className="w-full h-full object-cover"
-                  controls
-                  playsInline
-                  preload="auto"
-                  crossOrigin="anonymous"
-                >
-                  <source src="/videos/animal6.mp4" type="video/mp4" />
-                  <p>您的瀏覽器不支援影片播放。請使用現代瀏覽器如 Chrome、Firefox、Safari 或 Edge。</p>
-                </video>
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">臺灣野豬</h3>
-                <p className="text-gray-600">台灣特有亞種，分布於全島各海拔山區</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 聯絡我們 */}
-      <section id="contact" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-6">聯絡我們</h2>
-          <p className="text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-            如果您對我們的服務有任何疑問或需求，歡迎隨時與我們聯繫
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="bg-white p-8 rounded-lg shadow-sm">
-              <h3 className="text-xl font-semibold mb-4">聯絡資訊</h3>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="font-medium text-gray-800">聯絡電話</h4>
-                  <p className="text-gray-600">07-323-0917</p>
-                </div>
-                <div>
-                  <h4 className="font-medium text-gray-800">電子郵件</h4>
-                  <p className="text-gray-600">chla189.tw1@gmail.com</p>
-                </div>
-                <div>
-                  <h4 className="font-medium text-gray-800">公司名稱</h4>
-                  <p className="text-gray-600">山川自然生活有限公司</p>
-                  <p className="text-gray-600">Yamakawa Natural Life Ltd.</p>
-                </div>
-                <div>
-                  <h4 className="font-medium text-gray-800">社群媒體</h4>
-                  <a 
-                    href="https://www.facebook.com/profile.php?id=61555458103174#" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="text-gray-600 hover:text-blue-600 transition-colors flex items-center space-x-2"
-                  >
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fillRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clipRule="evenodd" />
-                    </svg>
-                    <span>Facebook 粉絲專頁</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="bg-white p-8 rounded-lg shadow-sm">
-              <h3 className="text-xl font-semibold mb-4">服務時間</h3>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="font-medium text-gray-800">週一至週五</h4>
-                  <p className="text-gray-600">09:00 - 18:00</p>
-                </div>
-                <div>
-                  <h4 className="font-medium text-gray-800">週六、週日</h4>
-                  <p className="text-gray-600">依約定時間</p>
-                </div>
-                <div>
-                  <p className="text-gray-600">生態調查及實地考察服務時間依現地狀況安排，請提前與我們聯繫預約。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 頁尾 */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="space-y-4">
-              <div className="flex items-center space-x-4">
-                <div className="w-16 h-16 relative">
-                  <Image
-                    src="/images/logo-transparent.png.png"
-                    alt="山川自然"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold">山川自然</h3>
-                  <p className="text-sm text-gray-400">生活有限公司</p>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-4">快速連結</h4>
-              <ul className="space-y-2">
-                <li><a href="#about" className="text-gray-400 hover:text-white transition-colors">關於我們</a></li>
-                <li><a href="#services" className="text-gray-400 hover:text-white transition-colors">服務項目</a></li>
-                <li><a href="#stream-ecology" className="text-gray-400 hover:text-white transition-colors">溪流生態</a></li>
-                <li><a href="#animal-monitoring" className="text-gray-400 hover:text-white transition-colors">動物監測</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-4">聯絡資訊</h4>
-              <ul className="space-y-2">
-                <li className="text-gray-400">07-323-0917</li>
-                <li className="text-gray-400">chla189.tw1@gmail.com</li>
-                <li className="text-gray-400">山川自然生活有限公司</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-4">社群媒體</h4>
-              <ul className="space-y-2">
-                <li>
-                  <a 
-                    href="https://www.facebook.com/profile.php?id=61555458103174#" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="text-gray-400 hover:text-white transition-colors flex items-center space-x-2"
-                  >
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fillRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clipRule="evenodd" />
-                    </svg>
-                    <span>Facebook 粉絲專頁</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
-            <p>© 2024 版權所有</p>
-          </div>
-        </div>
-      </footer>
-    </main>
-  );
-} 

@@ -1,0 +1,75 @@
+@font-face{font-family:YamaKai;src:url("./wenkai.ttf") format("truetype");font-display:swap}
+@font-face{font-family:YamaSans;src:url("./sans-tc.ttf") format("truetype");font-display:swap}
+.yama{background:#f8f7f1;color:#234438;line-height:1.8;font-family:YamaSans,"Noto Sans TC",sans-serif;--serif:YamaKai,"Noto Serif TC","Songti TC","PMingLiU",serif;overflow-wrap:anywhere}
+.yama .bound{width:min(1160px,88%);margin:auto}
+.yama header{background:#f8f7f1;position:relative;z-index:5}
+.yama .bar,.yama nav,.yama .brand,.yama .end{display:flex;align-items:center;justify-content:space-between}
+.yama .bar{height:78px}
+.yama .brand{font: 400 23px var(--serif);letter-spacing:.13em;gap:6px}
+.yama nav{gap:clamp(16px,2vw,34px);font-size:15px}
+.yama a:hover{text-decoration:underline;text-underline-offset:6px}
+.yama details{display:none}
+.yama .vista{height:clamp(510px,75svh,850px);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;background:#234438;color:white}
+.yama .vista img,.yama .shot img{object-fit:cover}
+.yama .vista img{z-index:-2;transform:scale(1.2)}
+.yama .vista:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#092821aa,transparent 88%),linear-gradient(0deg,#09282177,transparent 45%);z-index:-1}
+.yama small{display:block;color:#587058;font:600 12px/1.6 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.yama .vista small,.yama footer small{color:#e4e9ce}
+.yama .vista small:before,.yama .heading small:before{content:"";display:inline-block;width:36px;border-top:1px solid;vertical-align:middle;margin-right:14px}
+.yama h1,.yama h2,.yama .sub{font-family:var(--serif);font-weight:400;text-wrap:balance;line-height:1.35;letter-spacing:.08em}
+.yama h1{font-size:clamp(48px,7vw,98px);margin:16px 0 8px}
+.yama .vista p{font-size:clamp(17px,2vw,24px);letter-spacing:.16em}
+.yama .vista a{display:inline-block;border-bottom:1px solid #fffc;padding:8px 0;margin-top:36px;font-size:15px;letter-spacing:.09em;text-decoration:none}
+.yama .vista span{position:absolute;right:6%;bottom:25px;font-size:13px;letter-spacing:.15em}
+.yama section,.yama footer{padding:clamp(54px,7vw,108px) 0}
+.yama section:nth-of-type(even){background:#ebefe6}
+.yama h2{font-size:clamp(27px,3.2vw,42px);margin-top:10px}
+.yama .heading{margin-bottom:38px}
+.yama .split{display:grid;grid-template-columns:1fr 1.8fr;gap:6%}
+.yama section p,.yama ul{color:#505e55}
+.yama .split p{font-size:17px;line-height:2}
+.yama ul{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.yama li:before{content:"•";color:#70866b;margin-right:8px}
+.yama .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}
+.yama .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.yama .four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.yama .shot{position:relative;overflow:hidden;aspect-ratio:4/3;background:#d6ddce;border-radius:4px}
+.yama .pair .shot{aspect-ratio:16/9;margin-bottom:20px}
+.yama .pair img{object-position:center 35%}
+.yama .pair h3{margin-top:6px}
+.yama #stream-ecology article img{transform:scale(1.2)}
+.yama h3{font-size:20px;font-weight:600;margin:16px 0 4px;line-height:1.55}
+.yama .sub{font-size:26px;margin:58px 0 25px}
+.yama .steps article{border-top:1px solid #95a48b;padding-top:16px}
+.yama b{font:italic 27px Georgia;color:#607857}
+.yama figcaption{margin-top:10px;text-align:center}
+.yama video,.yama iframe{width:100%;aspect-ratio:16/9;background:#18271f;border-radius:4px}
+.yama .jobs{gap:14px}
+.yama .jobs .shot{aspect-ratio:1}
+.yama footer{background:#1d3c32;color:#f8f7f1;padding-bottom:30px;line-height:2}
+.yama footer h3{margin:0 0 6px}
+.yama .end{border-top:1px solid #ffffff47;margin-top:48px;padding-top:22px;font-size:14px}
+@media(max-width:1000px){
+.yama nav{display:none}.yama details{display:block}.yama summary{list-style:none;cursor:pointer;padding:10px 0}
+.yama details div{position:absolute;top:100%;left:0;width:100%;background:#f8f7f1;padding:0 6% 16px;display:grid;grid-template-columns:1fr 1fr}
+.yama details a{padding:10px 0}
+.yama .four,.yama .films{grid-template-columns:repeat(2,minmax(0,1fr))}
+.yama ul{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.yama .bar{height:64px}.yama .brand{font-size:20px}.yama .brand img{width:42px}
+.yama .vista{height:70svh;min-height:400px;max-height:630px}
+.yama .vista img{object-position:55% center}
+.yama h1{font-size:14vw}.yama .vista small{font-size:10px}.yama .vista p{letter-spacing:.08em}
+.yama .tiles,.yama .split{grid-template-columns:minmax(0,1fr);gap:28px}
+.yama .split{gap:0}.yama .heading{margin-bottom:24px}
+.yama .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.yama .jobs{gap:8px}.yama figcaption{font-size:14px}
+.yama .sub{margin:40px 0 20px;font-size:23px}
+.yama #services article{position:relative;padding-left:50px}
+.yama #services h3:not(.sub){margin-top:0}
+.yama svg,.yama b{position:absolute;left:0}
+.yama .end{font-size:12px}
+}
+
+.yama .pair > a:first-child img{object-position:50% 92%}
