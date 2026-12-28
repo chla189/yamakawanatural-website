@@ -73,3 +73,32 @@
 }
 
 .yama .pair > a:first-child img{object-position:50% 92%}
+
+.yama #founder .heading{margin-bottom:16px}
+.yama #founder .founder-note{max-width:none;line-height:1.95;margin-bottom:clamp(24px,4vw,36px);text-wrap:pretty}
+.yama #founder .pair{grid-template-columns:repeat(3,minmax(0,1fr))}
+.yama .episode img{object-position:center}
+.yama .episode span{position:absolute;inset:0;margin:auto;display:grid;place-items:center;color:white;background:#18352cde;width:48px;height:48px;border-radius:50%;padding-left:3px}
+.yama .pair a:hover .episode span{background:#234438}
+.yama #projects .cases{gap:34px 24px}
+.yama .cases article{display:flex;flex-direction:column;border-top:1px solid #95a48b;padding-top:15px}
+.yama .case-meta,.yama .case-end{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.yama .case-meta{color:#506948;font-size:14px;letter-spacing:.09em}
+.yama .case-meta span+span{font:14px Georgia,serif;letter-spacing:.04em}
+.yama .cases h3{margin:12px 0 10px;text-wrap:pretty}
+.yama .cases p{margin-top:auto;font-size:15px}
+.yama .case-end{border-top:1px solid #a4b19f;margin-top:36px;padding-top:26px;font-size:15px}
+.yama .case-end a{background:#234438;color:white;white-space:nowrap;padding:10px 22px;border-radius:3px}
+@media(max-width:1000px){.yama #projects .cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+.yama #projects .cases,.yama #founder .pair{grid-template-columns:1fr}
+.yama #projects .cases{gap:22px}
+.yama .cases h3{margin:6px 0;font-size:18px}
+.yama .case-end{flex-direction:column;align-items:flex-start;margin-top:24px}
+}
+.yama #projects .cases p{margin-top:0}
+.yama .case-title{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:12px 0 10px}
+.yama #projects .case-title h3{margin:0;text-wrap:balance}
+@media(min-width:1001px){.yama #projects .case-title h3{font-size:clamp(18px,1.68vw,20px)}}
+.yama .award-link{white-space:nowrap;font-size:13px;color:#76551e;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.yama .case-title{margin:6px 0}}

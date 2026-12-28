@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import './home.css'
 
-const links = [['about','關於我們'],['founder','創辦人'],['services','專業服務'],['stream-ecology','溪流生態'],['animal-monitoring','動物監測'],['field','工作紀錄'],['contact','聯絡我們']]
+const links = [['about','關於我們'],['founder','創辦人'],['services','專業服務'],['projects','精選實績'],['stream-ecology','溪流生態'],['animal-monitoring','動物監測'],['field','工作紀錄'],['contact','聯絡我們']]
 const press = [
 {
 href: 'https://becomingaces.com/ace/yamakawanatural',
@@ -98,14 +98,47 @@ export default function V2(){
 <li>提供專業的環境顧問服務</li>
  </ul></div></div></section>
  <section id="founder"><div className="bound"><Head en="Founder" title="創辦人介紹"/>
+ <p className="founder-note">山川自然創辦人陳映均獲選為 2025 年第 9 屆「未來大人物」。這項由關鍵評論網媒體集團共同主辦的徵選，肯定以行動推動永續發展的個人與團隊。陳映均也接受公視台語台《青春！咱的夢》專訪，分享生態調查員如何在工程與自然之間尋找平衡。</p>
  <div className="tiles pair">{press.map(x=><a href={x.href} key={x.href} target="_blank" rel="noopener noreferrer">
- <Photo src={x.image} alt="" cols={2}/><small>未來大人物 · {x.label} ↗</small><h3>{x.title}</h3></a>)}</div></div></section>
+ <Photo src={x.image} alt="" cols={2}/><small>未來大人物 · {x.label} ↗</small><h3>{x.title}</h3></a>)}
+ <a href="https://www.youtube.com/watch?v=flmJzqh5jg0" target="_blank" rel="noopener noreferrer">
+   <div className="shot episode"><Image src="https://i.ytimg.com/vi/flmJzqh5jg0/hqdefault.jpg" alt="" fill unoptimized/><span aria-hidden="true">▶</span></div>
+   <small>公視台語台《青春！咱的夢》EP.333 ↗</small>
+   <h3>我們是生態調查員，在工程與生態中找尋平衡！</h3>
+ </a></div></div></section>
  <section id="services"><div className="bound"><Head en="Our services" title="專業服務"/>
  <div className="tiles four">{services.map((x,i)=><article key={x.title}>
  <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={['M7 3h18v26H7z M11 10h10M11 18l4 4 7-8','M13 23a10 10 0 1 0 0-20 10 10 0 1 0 0 20M20 20l9 9M8 14l3-3 3 4 4-6','M2 23L12 6l6 10 4-6 8 13zM3 27h26','M5 26Q0 6 28 4Q28 30 5 26M3 29L22 10M12 20v-8M12 20h9'][i]}/></svg>
  <h3>{x.title}</h3><p>{x.desc}</p></article>)}</div>
  <h3 className="sub">生態檢核流程</h3><div className="tiles four steps">{phases.map((x,i)=><article key={x.title}><b>0{i+1}</b><h3>{x.title}</h3><p>{x.desc}</p></article>)}</div>
  </div></section>
+  <section id="projects">
+   <div className="bound">
+     <Head en="Selected projects" title="精選實績"/>
+     <div className="tiles four cases">
+       {[
+         ['野溪治理','創辦人經歷','加都魯溪支流整流工程','受漢林生態顧問有限公司委託參與生態檢核。'],
+         ['農田水利','2024–2025','成功鎮叭嗡嗡灌區灌溉系統改善工程','環境生態調查及生態檢核'],
+         ['海岸工程','2024–2025','臺東加路蘭遊憩區海崖侵蝕防治改善工程','設計及施工階段生態檢核'],
+         ['港口碼頭','2025–2026','琉球鄉白沙交通港區優化工程','設計／施工階段生態檢核工作'],
+         ['自然公園','2024','半屏山地區周邊環境改善計畫','設計及施工階段生態檢核'],
+         ['道路工程','2024–2025','新化工務段台 86 線生態調查','公路沿線生態調查'],
+         ['綠能開發','2025','台糖農科園區水面型光電案場','施工前鳥類及水域環境監測'],
+         ['人文生態','2024–2025','沙里仙溪流域布農族石板屋教育館興建工程','施工階段生態檢核'],
+       ].map(([kind,year,title,scope])=>(
+         <article key={kind}>
+           <div className="case-meta"><span>{kind}</span><span>{year}</span></div>
+           <div className="case-title">
+             <h3>{title}</h3>
+             {kind === '野溪治理' && <a className="award-link" href="https://kmweb.moa.gov.tw/knowledgebase.php?id=423419" target="_blank" rel="noopener noreferrer" title="112 年度優良農業建設工程獎｜治山防災類優等" aria-label="112 年度優良農業建設工程獎，治山防災類優等，查看農業部名單">優良農建優等 ↗</a>}
+           </div>
+           <p>{scope}</p>
+         </article>
+       ))}
+     </div>
+     <div className="case-end"><p>想了解類似工程的執行經驗，歡迎與我們聯繫。</p><a href="#contact">洽詢合作　→</a></div>
+   </div>
+ </section>
  <section id="stream-ecology"><div className="bound"><Head en="River habitats" title="天然溪流生態棲地"/>
  <div className="tiles">{reaches.map(([f,title,desc])=><article key={f}><Photo src={'/images/'+f} alt={title}/><h3>{title}</h3><p>{desc}</p></article>)}</div>
  <h3 className="sub">溪流魚類生態</h3><div className="tiles four gallery">{fish.map(x=><figure key={x.src}><Photo src={x.src} alt={x.name} cols={4}/><figcaption>{x.name}</figcaption></figure>)}</div>
@@ -123,4 +156,3 @@ export default function V2(){
  <div className="end">© 山川自然生活有限公司<a href="#top">回到頂端 ↑</a></div></div></footer>
  </main>
 }
-
