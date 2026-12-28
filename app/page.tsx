@@ -114,10 +114,12 @@ export default function V2(){
  </div></section>
   <section id="projects">
    <div className="bound">
-     <Head en="Selected projects" title="精選實績"/>
-     <div className="project-count">
-       <strong>100＋ <span>件</span></strong>
-       <span>工程生態檢核及相關調查經驗</span>
+     <div className="heading">
+       <small>Selected projects</small>
+       <div className="project-heading">
+         <h2>精選實績</h2>
+         <p>100＋ 件工程生態檢核及相關調查經驗</p>
+       </div>
      </div>
      <div className="tiles four cases">
        {[
