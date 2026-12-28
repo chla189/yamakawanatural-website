@@ -102,3 +102,9 @@
 @media(min-width:1001px){.yama #projects .case-title h3{font-size:clamp(18px,1.68vw,20px)}}
 .yama .award-link{white-space:nowrap;font-size:13px;color:#76551e;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.yama .case-title{margin:6px 0}}
+
+.yama #projects .heading{margin-bottom:18px}
+.yama .project-count{display:flex;align-items:baseline;gap:10px 24px;flex-wrap:wrap;margin-bottom:30px;font-size:clamp(16px,1.6vw,20px);line-height:1.55}
+.yama .project-count strong{font:normal clamp(46px,5vw,64px)/1.1 Georgia,serif;color:#234438;white-space:nowrap}
+.yama .project-count strong span{font:400 22px var(--serif)}
+@media(max-width:600px){.yama .project-count{flex-direction:column;gap:6px;margin-bottom:24px}}

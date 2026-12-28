@@ -115,6 +115,10 @@ export default function V2(){
   <section id="projects">
    <div className="bound">
      <Head en="Selected projects" title="精選實績"/>
+     <div className="project-count">
+       <strong>100＋ <span>件</span></strong>
+       <span>工程生態檢核及相關調查經驗</span>
+     </div>
      <div className="tiles four cases">
        {[
          ['野溪治理','創辦人經歷','加都魯溪支流整流工程','受漢林生態顧問有限公司委託參與生態檢核。'],
